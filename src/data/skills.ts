@@ -7,6 +7,8 @@ import {
   FaGit,
   FaGithub,
   FaDocker,
+  FaAndroid,
+  FaPython,
 } from "react-icons/fa";
 
 import {
@@ -15,6 +17,11 @@ import {
   SiExpress,
   SiPostman,
   SiVite,
+  SiKotlin,
+  SiJetpackcompose,
+  SiFastapi,
+  SiPostgresql,
+  SiVercel,
 } from "react-icons/si";
 
 
@@ -63,6 +70,18 @@ export const skillCategories: SkillCategory[] = [
       { name: "Express", Icon: SiExpress },
       { name: "SQL", Icon: TbSql  }, 
       { name: "Entity Framework", Icon: TbFileTypeSql  },
+      { name: "PostgreSQL", Icon: SiPostgresql },
+      { name: "Python", Icon: FaPython },
+      { name: "FastAPI", Icon: SiFastapi },
+    ],
+  },
+  {
+    name: "Mobile & Wearables",
+    color: "#EC4899",
+    skills: [
+      { name: "Kotlin", Icon: SiKotlin },
+      { name: "Android", Icon: FaAndroid },
+      { name: "Jetpack Compose", Icon: SiJetpackcompose },
     ],
   },
   {
@@ -75,6 +94,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Postman", Icon: SiPostman },
       { name: "REST APIs", Icon: TbApi },
       { name: "Docker", Icon: FaDocker },
+      { name: "Vercel", Icon: SiVercel },
     ],
   },
 ];

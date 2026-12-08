@@ -11,6 +11,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    id: '4',
+    title: 'Burrow',
+    stack: ['Kotlin', 'Jetpack Compose', 'Wear OS', 'TypeScript', 'Vercel', 'PostgreSQL'],
+    description:
+      'Family voice assistant for the Galaxy Watch. Say "I spent $45 on gas" or "remind me to call the doctor on Thursday" and it is saved as an expense, task, event or shopping item. A rule-based Spanish parser (no AI, no tokens), a serverless API on Vercel with encrypted records in Neon Postgres, a shared web app for the family, and a phone app that installs and updates the watch app.'
+  },
+  {
+    id: '5',
+    title: 'MazdaLauncher',
+    stack: ['Kotlin', 'Android'],
+    description:
+      'Lightweight home-screen launcher for the Android head unit in my car (800x480, 2 GB RAM). Built to work entirely with the car’s knob and buttons, with an editable app bar, GPS speedometer, photo backgrounds, night mode and themes, and no third-party dependencies.'
+  },
+  {
+    id: '6',
+    title: 'Internal Company Hub',
+    stack: ['Python', 'FastAPI', 'HTMX', 'DaisyUI', 'PostgreSQL'],
+    description:
+      'Internal web hub for a company’s team: a generator for technical documents plus small everyday tools. Server-rendered with FastAPI and HTMX, with user accounts, hashed passwords, login rate limiting and deployment to either Vercel or an on-premise Windows server.'
+  },
+  {
     id: '1',
     title: 'Shorty',
     stack: ['React', 'Vite', 'TypeScript', 'TailwindCSS'],

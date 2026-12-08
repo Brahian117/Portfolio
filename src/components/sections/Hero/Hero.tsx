@@ -30,8 +30,8 @@ export const Hero = () => {
             }`}
           >
             Building modern <br />
-            <span className="text-primary">web applications</span> <br />
-            with React & .NET
+            <span className="text-primary">web &amp; mobile</span> <br />
+            applications
           </h1>
 
           <p
@@ -39,8 +39,9 @@ export const Hero = () => {
               show ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
             }`}
           >
-            Full Stack Developer focused on clean UI, solid backend architecture
-            and scalable solutions.
+            Full Stack Developer working with React, .NET, Node and Kotlin:
+            clean UI, solid backend architecture, and apps for the web, phones,
+            watches and cars.
           </p>
 
           <div
