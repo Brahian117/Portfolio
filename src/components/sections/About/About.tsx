@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { aboutParagraphs } from '../../../data/about';
 import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import myPhoto from '../../../assets/photoBrahian.jpg';
+import myPhoto from '../../../assets/photoBrahian.webp';
 export const About = () => {
   const [show, setShow] = useState(false);
 
@@ -13,7 +13,7 @@ export const About = () => {
   return (
     <section
       id="about"
-      className="scroll-mt-24 min-h-screen flex flex-col justify-center items-center text-center px-6 sm:px-12 md:px-24 py-10
+      className="scroll-mt-24 flex flex-col justify-center items-center text-center px-6 sm:px-12 md:px-24 py-24
                  bg-surface-light dark:bg-surface-dark
                  text-text-light dark:text-text-dark"
     >
@@ -53,11 +53,12 @@ export const About = () => {
           </motion.div>
         </div>
       </div>
-      <div className="flex gap-6 mt-4 text-2xl text-text-muted-light dark:text-text-muted-dark">
+      <div className="flex gap-6 mt-12 text-2xl text-text-muted-light dark:text-text-muted-dark">
         <a
           href="https://github.com/brahian117"
           target="_blank"
-          rel="github Brahian Cruz"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
           className="card-social"
         >
           <FaGithub />
@@ -65,7 +66,8 @@ export const About = () => {
         <a
           href="https://www.linkedin.com/in/brahiancruzg/"
           target="_blank"
-          rel="Linkedin Brahian Cruz"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
           className="card-social"
         >
           <FaLinkedin />
@@ -73,7 +75,7 @@ export const About = () => {
         <a
           href="mailto:brahiancruz@gmail.com"
           className="card-social"
-          rel="Email to Brahian Cruz"
+          aria-label="Email"
 
         >
           <FaEnvelope />

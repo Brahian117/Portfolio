@@ -23,10 +23,10 @@ export const App = ({ darkMode, toggleDarkMode }: Props) => {
       <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
 
       <main className="scroll-smooth">
-        <section id="hero"><Hero /></section>
-        <section id="about"><About /></section>
-        <section id="skills"><Skills /></section>
-        <section id="projects"><Projects /></section>
+        <Hero />
+        <About />
+        <Skills />
+        <Projects />
       </main>
 
       <Footer />

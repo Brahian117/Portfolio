@@ -1,84 +1,54 @@
-import { useState } from "react";
 import { motion } from "framer-motion";
 import { skillCategories } from "../../../data/skills";
 
-type SkillPosition = {
-  name: string;
-  Icon: React.ElementType;
-  color: string;
-  top: number;
-  left: number;
-  xOffset: number;
-  yOffset: number;
-  duration: number;
-};
-
-const buildInitialPositions = (): SkillPosition[] => {
-  const allSkills = skillCategories.flatMap(category =>
-    category.skills.map(skill => ({
-      name: skill.name,
-      Icon: skill.Icon,
-      color: category.color,
-    }))
-  );
-
-  return allSkills.map(skill => ({
-    ...skill,
-    top: Math.random() * 75,
-    left: Math.random() * 75,
-    xOffset: Math.random() * 160 - 80,
-    yOffset: Math.random() * 120 - 60,
-    duration: 8 + Math.random() * 4,
-  }));
-};
-
 export const Skills = () => {
-  const [skills] = useState<SkillPosition[]>(buildInitialPositions);
-
   return (
     <section
       id="skills"
-      className="scroll-mt-24 min-h-screen flex flex-col justify-center items-center text-center
-                 px-6 sm:px-12 md:px-24 py-12
+      className="scroll-mt-24 flex flex-col items-center text-center
+                 px-6 sm:px-12 md:px-24 py-24
                  bg-surface-light dark:bg-surface-dark
                  text-text-light dark:text-text-dark"
     >
       <h2 className="text-3xl md:text-4xl font-semibold mb-4">Skills</h2>
 
-      <p className="max-w-xl mb-8 text-lg text-text-muted-light dark:text-text-muted-dark">
+      <p className="max-w-xl mb-12 text-lg text-text-muted-light dark:text-text-muted-dark">
         Technologies and tools I enjoy working with.
       </p>
 
-     
-      <div className="relative w-full max-w-6xl h-100 rounded-xl
-                      border border-border-light dark:border-border-dark
-                      overflow-hidden">
-        {skills.map(skill => (
+      <div className="grid w-full max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-4 text-left">
+        {skillCategories.map((category, ci) => (
           <motion.div
-            key={skill.name}
-            className="absolute rounded-full flex items-center justify-center
-                       shadow-lg select-none"
-            style={{
-              width: 64,
-              height: 64,
-              backgroundColor: skill.color,
-              top: `${skill.top}%`,
-              left: `${skill.left}%`,
-            }}
-            animate={{
-              x: [0, skill.xOffset, 0],
-              y: [0, skill.yOffset, 0],
-            }}
-            transition={{
-              duration: skill.duration,
-              repeat: Infinity,
-              repeatType: "mirror",
-              ease: "easeInOut",
-            }}
-            whileHover={{ scale: 1.25 }}
-            title={skill.name}
+            key={category.name}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: ci * 0.1, duration: 0.6 }}
+            className="rounded-xl border border-border-light dark:border-border-dark p-5"
           >
-            <skill.Icon className="w-8 h-8 text-white" />
+            <h3 className="flex items-center gap-2 font-semibold mb-4">
+              <span
+                className="w-3 h-3 rounded-full"
+                style={{ backgroundColor: category.color }}
+                aria-hidden="true"
+              />
+              {category.name}
+            </h3>
+
+            <ul className="flex flex-col gap-3">
+              {category.skills.map(({ name, Icon }) => (
+                <li key={name} className="flex items-center gap-3">
+                  <span
+                    className="flex items-center justify-center w-9 h-9 rounded-lg shrink-0"
+                    style={{ backgroundColor: `${category.color}1f`, color: category.color }}
+                    aria-hidden="true"
+                  >
+                    <Icon className="w-5 h-5" />
+                  </span>
+                  <span className="text-text-light dark:text-text-dark">{name}</span>
+                </li>
+              ))}
+            </ul>
           </motion.div>
         ))}
       </div>

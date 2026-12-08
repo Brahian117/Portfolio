@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { FaGithub } from 'react-icons/fa'
 import { projects } from '../../../data/projects'
 
 export const Projects = () => {
@@ -9,7 +10,7 @@ export const Projects = () => {
     <>
       <section
         id="projects"
-        className="min-h-screen scroll-mt-24 py-20 px-6
+        className="scroll-mt-24 py-24 px-6
                    bg-surface-light dark:bg-surface-dark
                    text-text-light dark:text-text-dark"
       >
@@ -25,7 +26,7 @@ export const Projects = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1, duration: 0.6 }}
-              className="w-full sm:w-72 md:w-80
+              className="w-full sm:w-72 md:w-80 flex flex-col
                          bg-surface-light dark:bg-surface-dark
                          border border-border-light dark:border-border-dark
                          rounded-xl shadow-lg overflow-hidden
@@ -34,68 +35,71 @@ export const Projects = () => {
               {project.image && (
                 <button
                   onClick={() => project.image && setActiveImage(project.image)}
-                  className="block w-full focus:outline-none hover:cursor-pointer"
+                  aria-label={`Enlarge ${project.title} screenshot`}
+                  className="block w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary hover:cursor-pointer"
                 >
                   <img
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} screenshot`}
+                    loading="lazy"
                     className="w-full h-40 object-cover hover:scale-105 transition-transform"
                   />
                 </button>
               )}
 
-              <div className="p-4">
-                <h3 className="text-xl font-semibold mb-2">
-                  {project.title}
-                </h3>
+              <div className="p-4 flex-1">
+                <h3 className="text-xl font-semibold mb-2">{project.title}</h3>
 
-                <p className="text-text-muted-light dark:text-text-muted-dark text-sm">
+                <p className="text-text-muted-light dark:text-text-muted-dark text-sm mb-3">
                   {project.description}
                 </p>
-                
+
                 <p className="text-text-light dark:text-text-dark text-sm">
-                  {project.stack.map((tech, idx) => (
-                    <span key={idx}>
-                      {tech}{idx < project.stack.length - 1 ? ', ' : ''}
-                    </span>
-                  ))}
+                  {project.stack.join(', ')}
                 </p>
               </div>
 
-                <div className="flex gap-3 p-4 pt-0">
-              {project.repoUrl && (
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 px-3 py-2 btn-ghost"
-                >
-                  Code
-                </a>
-              )}
+              {(project.repos?.length || project.demoUrl) && (
+                <div className="flex flex-wrap gap-3 p-4 pt-0">
+                  {project.repos?.map(repo => (
+                    <a
+                      key={repo.url}
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 px-3 py-2 btn-ghost whitespace-nowrap"
+                    >
+                      {repo.label}
+                    </a>
+                  ))}
 
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 px-3 py-2 btn-primary"
-                >
-                  Live Demo
-                </a>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 px-3 py-2 btn-primary whitespace-nowrap"
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                </div>
               )}
-            </div>
             </motion.div>
           ))}
-        </div> 
-        <div className="mt-12 flex justify-center">     <a
-              href="https://github.com/brahian117"
-              target="_blank"
-              rel="Github Brahian Cruz"
-              className="btn-primary px-6 py-3"
-            >Others projects</a>  </div>
-     
+        </div>
 
+        <div className="mt-12 flex justify-center">
+          <a
+            href="https://github.com/brahian117"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary gap-2 px-6 py-3"
+          >
+            <FaGithub className="text-lg" aria-hidden="true" />
+            Other projects on GitHub
+          </a>
+        </div>
       </section>
 
       {/* MODAL */}

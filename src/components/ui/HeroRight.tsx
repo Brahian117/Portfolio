@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import illustration from '../../assets/illustrationBrahian.png';
+import illustration from '../../assets/illustrationBrahian.webp';
 
 export const HeroRight = () => {
   return (

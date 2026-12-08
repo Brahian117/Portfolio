@@ -58,7 +58,7 @@ export const Hero = () => {
             <a
               href="https://linkedin.com/in/brahiancruzg"
               target="_blank"
-              rel="LinkedIn Brahian Cruz"
+              rel="noopener noreferrer"
               className="btn-ghost px-6 py-3"
             >Contact</a>
           </div>
